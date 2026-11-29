@@ -1,17 +1,15 @@
 import { z } from 'zod';
 
-export const codes = ['UAH', 'USD', 'EUR', 'GBP', 'RUB'] as const;
+export const codes = ['UAH', 'USD', 'EUR'] as const;
 export type Currency = typeof codes[number];
 export type RateMode = 'buy' | 'sell' | 'official';
 export const currencies: Record<Currency, { name: string; flag: string; symbol: string }> = {
   UAH: { name: 'Украинская гривна', flag: '🇺🇦', symbol: '₴' },
   USD: { name: 'Доллар США', flag: '🇺🇸', symbol: '$' },
   EUR: { name: 'Евро', flag: '🇪🇺', symbol: '€' },
-  GBP: { name: 'Британский фунт', flag: '🇬🇧', symbol: '£' },
-  RUB: { name: 'Российский рубль', flag: '🇷🇺', symbol: '₽' },
 };
 export const quoteSchema = z.object({ code: z.enum(codes), buy: z.number().positive().nullable(), sell: z.number().positive().nullable(), official: z.number().positive().nullable(), change: z.number().nullable() });
-export const snapshotSchema = z.object({ quotes: z.array(quoteSchema), fetchedAt: z.string(), bankAt: z.string().nullable(), officialAt: z.string().nullable(), stale: z.boolean(), warnings: z.array(z.string()) });
+export const snapshotSchema = z.object({ quotes: z.preprocess(value => Array.isArray(value) ? value.filter(row => !(typeof row === 'object' && row !== null && 'code' in row && (row.code === 'GBP' || row.code === 'RUB'))) : value, z.array(quoteSchema)), fetchedAt: z.string(), bankAt: z.string().nullable(), officialAt: z.string().nullable(), stale: z.boolean(), warnings: z.array(z.string()) });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export type Quote = z.infer<typeof quoteSchema>;
 
