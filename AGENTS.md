@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep currency math and validated data shapes in a shared browser-safe module so UI and assistant calculations use identical rules.
+- Fetch rates only from fixed trusted bank/NBU endpoints on the server; missing buy/sell data stays unavailable, never estimated from official rates.
+- Persist trusted upstream snapshots in Cloud through a server-only ingestion helper; public visitors have read-only database access.
+- Render rate digits as individual SVG matrix dots; keep visual roles and animations in the global design system.

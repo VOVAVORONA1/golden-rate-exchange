@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ConverterRouteImport } from './routes/converter'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ApiPublicJobsRefreshRatesRouteImport } from './routes/api/public/jobs/refresh-rates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConverterRoute = ConverterRouteImport.update({
+  id: '/converter',
+  path: '/converter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsRefreshRatesRoute =
+  ApiPublicJobsRefreshRatesRouteImport.update({
+    id: '/api/public/jobs/refresh-rates',
+    path: '/api/public/jobs/refresh-rates',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/converter': typeof ConverterRoute
+  '/history': typeof HistoryRoute
+  '/api/public/jobs/refresh-rates': typeof ApiPublicJobsRefreshRatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/converter': typeof ConverterRoute
+  '/history': typeof HistoryRoute
+  '/api/public/jobs/refresh-rates': typeof ApiPublicJobsRefreshRatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/converter': typeof ConverterRoute
+  '/history': typeof HistoryRoute
+  '/api/public/jobs/refresh-rates': typeof ApiPublicJobsRefreshRatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/converter'
+    | '/history'
+    | '/api/public/jobs/refresh-rates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/assistant'
+    | '/converter'
+    | '/history'
+    | '/api/public/jobs/refresh-rates'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/converter'
+    | '/history'
+    | '/api/public/jobs/refresh-rates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  ConverterRoute: typeof ConverterRoute
+  HistoryRoute: typeof HistoryRoute
+  ApiPublicJobsRefreshRatesRoute: typeof ApiPublicJobsRefreshRatesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/converter': {
+      id: '/converter'
+      path: '/converter'
+      fullPath: '/converter'
+      preLoaderRoute: typeof ConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/refresh-rates': {
+      id: '/api/public/jobs/refresh-rates'
+      path: '/api/public/jobs/refresh-rates'
+      fullPath: '/api/public/jobs/refresh-rates'
+      preLoaderRoute: typeof ApiPublicJobsRefreshRatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  ConverterRoute: ConverterRoute,
+  HistoryRoute: HistoryRoute,
+  ApiPublicJobsRefreshRatesRoute: ApiPublicJobsRefreshRatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
